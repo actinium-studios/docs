@@ -21,3 +21,7 @@
 > ✅ = supported,
 > ⚠️ = limited support,
 > ❌ = not supported
+
+> [!IMPORTANT]
+> roblox does have supported 2d capabilities actually
+> via ui elements
