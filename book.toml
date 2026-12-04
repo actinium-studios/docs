@@ -2,3 +2,13 @@
 title = "Actinium Studios Docs"
 authors = ["Pancakse", "Actinium Studios"]
 language = "en"
+
+[output.html]
+additional-css = [
+  "theme/base.css",
+  "theme/dark.css",
+  "theme/light.css",
+]
+
+default-theme = "light"
+preferred-dark-theme = "coal"

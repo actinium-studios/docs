@@ -1,0 +1,23 @@
+/* Actinium Light: mdBook "light" (rust is an alias) */
+html.light,
+html.rust {
+  --lead: #f3f6f9;
+  --slate: #ffffff;
+  --line: #d5dee7;
+  --text: #0f1a24;
+  --muted: #556a7d;
+  --glow: #00798a;
+  --glow-hover: #00606e;
+  --ember: #b83a2b;
+  --on-glow: #ffffff;
+  --glow-rgb: 0, 121, 138;
+
+  --tok-keyword: #00798a;
+  --tok-string: #b83a2b;
+  --tok-number: #8a5a00;
+  --tok-title: #00606e;
+  --tok-attr: #1f5f99;
+  --tok-comment: #556a7d;
+
+  --color-scheme: light;
+}

@@ -1,0 +1,24 @@
+/* Actinium Dark: mdBook "coal" (navy and ayu are aliases) */
+html.coal,
+html.navy,
+html.ayu {
+  --lead: #0f1820;
+  --slate: #172330;
+  --line: #2b3d4e;
+  --text: #dce8f2;
+  --muted: #92a6b8;
+  --glow: #1ee6f4;
+  --glow-hover: #7af0f9;
+  --ember: #ff8f7a;
+  --on-glow: #06121c;
+  --glow-rgb: 30, 230, 244;
+
+  --tok-keyword: #1ee6f4;
+  --tok-string: #ff8f7a;
+  --tok-number: #f2c76e;
+  --tok-title: #7af0f9;
+  --tok-attr: #8fc4f0;
+  --tok-comment: #92a6b8;
+
+  --color-scheme: dark;
+}

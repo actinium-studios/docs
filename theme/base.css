@@ -1,0 +1,223 @@
+/* ==========================================================
+   Actinium base: shared by Actinium Light and Actinium Dark.
+   Load order in book.toml:
+     additional-css = ["theme/actinium-base.css",
+                       "theme/actinium-dark.css",
+                       "theme/actinium-light.css"]
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap");
+
+:root {
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --content-max-width: 760px;
+  --sidebar-width: 290px;
+}
+
+/* ---------- Map palette onto mdBook variables ---------- */
+html.coal, html.navy, html.ayu,
+html.light, html.rust {
+  --bg: var(--lead);
+  --fg: var(--text);
+
+  --sidebar-bg: var(--slate);
+  --sidebar-fg: var(--muted);
+  --sidebar-non-existant: var(--line);
+  --sidebar-active: var(--glow);
+  --sidebar-spacer: var(--line);
+
+  --scrollbar: var(--line);
+
+  --icons: var(--muted);
+  --icons-hover: var(--glow);
+
+  --links: var(--glow);
+  --inline-code-color: var(--ember);
+
+  --theme-popup-bg: var(--slate);
+  --theme-popup-border: var(--line);
+  --theme-hover: var(--lead);
+
+  --quote-bg: var(--slate);
+  --quote-border: var(--line);
+
+  --warning-border: var(--ember);
+
+  --table-border-color: var(--line);
+  --table-header-bg: var(--slate);
+  --table-alternate-bg: color-mix(in srgb, var(--slate) 55%, var(--lead));
+
+  --searchbar-border-color: var(--line);
+  --searchbar-bg: var(--slate);
+  --searchbar-fg: var(--text);
+  --searchbar-shadow-color: rgba(var(--glow-rgb), 0.25);
+  --searchresults-header-fg: var(--muted);
+  --searchresults-border-color: var(--line);
+  --searchresults-li-bg: var(--slate);
+  --search-mark-bg: rgba(var(--glow-rgb), 0.3);
+}
+
+/* ---------- Base ---------- */
+html { font-family: var(--body); }
+
+.page {
+  background:
+    radial-gradient(40rem 22rem at 50% 0%, rgba(var(--glow-rgb), 0.08), rgba(var(--glow-rgb), 0) 70%),
+    var(--bg);
+}
+
+.content main {
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+.content h1, .content h2, .content h3, .content h4, .menu-title {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+
+.content h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8em;
+}
+
+.content h2 {
+  margin-top: 2.2em;
+  font-weight: 700;
+}
+
+code, pre, .hljs { font-family: var(--mono); }
+
+/* ---------- Top bar ---------- */
+#menu-bar {
+  background: var(--slate);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-title {
+  font-weight: 700;
+  font-size: 1.7rem;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  font-family: var(--body);
+  border-right: 1px solid var(--line);
+}
+
+.chapter li a.active { font-weight: 600; }
+.chapter li a:hover  { color: var(--glow-hover); }
+
+/* ---------- Links ---------- */
+.content a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--glow-rgb), 0.35);
+}
+.content a:hover {
+  color: var(--glow-hover);
+  border-bottom-color: var(--glow-hover);
+  text-decoration: none;
+}
+.content a.header,
+.content a.header:link,
+.content a.header:visited,
+.nav-chapters,
+.mobile-nav-chapters { border-bottom: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+/* ---------- Code ---------- */
+:not(pre) > code {
+  padding: 0.12em 0.4em;
+  font-size: 0.88em;
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+pre {
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+html .hljs {
+  background: var(--slate);
+  color: var(--text);
+}
+
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in) { color: var(--tok-keyword); }
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-string, .hljs-regexp, .hljs-symbol)                           { color: var(--tok-string); }
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-number, .hljs-meta)                                           { color: var(--tok-number); }
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-title, .hljs-section, .hljs-function)                         { color: var(--tok-title); }
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-type, .hljs-params) { color: var(--tok-attr); }
+html:is(.light,.rust,.coal,.navy,.ayu) :is(.hljs-comment, .hljs-quote)                                         { color: var(--tok-comment); font-style: italic; }
+
+/* ---------- Blockquotes ---------- */
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.8em 1.2em;
+  background: var(--quote-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--glow);
+  border-radius: 10px;
+}
+blockquote p:first-child { margin-top: 0; }
+blockquote p:last-child  { margin-bottom: 0; }
+
+/* ---------- Tables ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95em;
+}
+table th { text-align: left; font-family: var(--display); font-weight: 700; }
+table td, table th { padding: 0.6em 0.9em; border: 1px solid var(--line); }
+
+/* ---------- Theme picker ---------- */
+.theme-popup {
+  border-radius: 10px;
+  font-family: var(--body);
+  overflow: hidden;
+}
+
+/* Hide the built-in themes you don't want (rust, navy, ayu).
+   Attribute suffix match works across mdBook versions. */
+#theme-list li:has(> button[id$="rust"]),
+#theme-list li:has(> button[id$="navy"]),
+#theme-list li:has(> button[id$="ayu"]) {
+  display: none;
+}
+
+/* Rename the picker entries: Light -> Actinium Light, Coal -> Actinium Dark.
+   The original label is shrunk to nothing and replaced via ::after. */
+#theme-list button[id$="light"],
+#theme-list button[id$="coal"] {
+  font-size: 0;
+}
+#theme-list button[id$="light"]::after,
+#theme-list button[id$="coal"]::after {
+  font-size: 1.4rem;
+}
+#theme-list button[id$="light"]::after { content: "Actinium Light"; }
+#theme-list button[id$="coal"]::after  { content: "Actinium Dark"; }
+
+/* ---------- Search ---------- */
+#searchbar {
+  border-radius: 6px;
+  font-family: var(--body);
+}
+#searchbar:focus { border-color: var(--glow); }
+
+/* ---------- Misc ---------- */
+.content img { max-width: 100%; border-radius: 10px; }
+
+@media print {
+  .content a { border-bottom: none; }
+}
