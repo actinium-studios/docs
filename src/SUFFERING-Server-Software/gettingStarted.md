@@ -37,9 +37,15 @@ Android, iOS, 32-bit Linux, 32-bit Windows, FreeBSD, and other BSD-based systems
 
 ## Setup
 
+### Via GitHub
+
 1. Install the [.NET 10.0 runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 2. Download the [latest SUFFERING Server release](https://github.com/actinium-studios/SUFFERING-Server-Software/releases/latest).
 3. Extract the downloaded archive.
 4. Open a terminal in the extracted folder and run the server executable.
 
 If a terminal asks for permission or reports a missing file, verify that you downloaded the release for your operating system and computer architecture.
+
+### Via Docker
+
+COMING SOON
