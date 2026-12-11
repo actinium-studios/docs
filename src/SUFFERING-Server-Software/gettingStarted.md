@@ -1,5 +1,8 @@
 # Getting Started - SUFFERING Server Software
 
+> [!CAUTION]
+> The SUFFERING Server Software is still in development.
+
 ## Computers and operating systems
 
 Official releases support:
