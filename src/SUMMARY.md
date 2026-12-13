@@ -8,6 +8,7 @@
 
 # SUFFERING Server Software
 - [Getting Started](./SUFFERING-Server-Software/gettingStarted.md)
+- [Server Config](./SUFFERING-Server-Software/serverConfig.md)
 
 # dotenv.lua
 
